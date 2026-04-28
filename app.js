@@ -831,16 +831,6 @@ function setupGlobalListeners() {
     if (adguardBtn) adguardBtn.onclick = () => { playAudio('soundModal', 0.08); adguardModal.classList.add('active'); lockBodyScroll(); };
     if (hrLogoBtn)  hrLogoBtn.onclick  = () => { playAudio('soundModal', 0.08); hrModal.classList.add('active');      lockBodyScroll(); };
 
-    // HR logo click-only animation
-    if (hrLogoBtn) {
-        hrLogoBtn.addEventListener('click', () => {
-            hrLogoBtn.classList.remove('hr-logo-anim');
-            void hrLogoBtn.offsetWidth;
-            hrLogoBtn.classList.add('hr-logo-anim');
-        });
-        hrLogoBtn.addEventListener('animationend', () => hrLogoBtn.classList.remove('hr-logo-anim'));
-    }
-
     // Pause ambient animations when off-screen
     const bgAnimEls = document.querySelectorAll('.particles-global, .hero-ambient-glow');
     if (bgAnimEls.length && 'IntersectionObserver' in window) {
